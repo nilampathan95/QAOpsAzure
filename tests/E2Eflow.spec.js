@@ -47,31 +47,32 @@ test(`@Web get content practice`,async({page})=>{
    
    await page.locator(".action__submit ").click()
    await expect(page.locator(".hero-primary")).toHaveText(" Thankyou for the order. ")
-//    const orderID=await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
-//    console.log(orderID)
+   const orderID=await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
+   console.log(orderID)
 
-//    await page.locator("button[routerlink='/dashboard/myorders']").click()
+   await page.locator("button[routerlink='/dashboard/myorders']").click()
 
-//    await page.locator('tbody').waitFor()
-//     const list=page.locator("tbody tr")
-//     const ordercount=await list.count()
+   await page.locator('tbody').waitFor()
+    const list=page.locator("tbody tr")
+    const ordercount=await list.count()
 
-//     for(let i=0; i<ordercount;i++){
+    for(let i=0; i<ordercount;i++){
 
-//         const roworderID=await list.nth(i).locator('th').textContent()
-//         if(orderID.includes(roworderID)){
-//             await list.nth(i).locator('button').first().click()
-//             break;
+        const roworderID=await list.nth(i).locator('th').textContent()
+        if(orderID.includes(roworderID)){
+            await list.nth(i).locator('button').first().click()
+            break;
 
-//         }
-//     }
+        }
+    }
 
    
 
-    //  const orderIDcheck=await page.locator(".col-md-6 .col-text").textContent()
-    //  expect(orderID.includes(orderIDcheck)).toBeTruthy()
+     const orderIDcheck=await page.locator(".col-md-6 .col-text").textContent()
+     expect(orderID.includes(orderIDcheck)).toBeTruthy()
 
    
 })
 
 //just to check trigger of github 
+//to check pull request
